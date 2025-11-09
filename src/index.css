@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Indian craft-inspired color palette */
+    --background: 42 40% 96%;
+    --foreground: 25 35% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 35% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 35% 20%;
+
+    /* Terracotta/Indian Red - primary brand color */
+    --primary: 12 76% 55%;
+    --primary-foreground: 42 40% 98%;
+
+    /* Warm ochre/gold - secondary accent */
+    --secondary: 38 85% 62%;
+    --secondary-foreground: 25 35% 20%;
+
+    /* Muted earthy tones */
+    --muted: 40 30% 88%;
+    --muted-foreground: 25 20% 45%;
+
+    /* Deep indigo - accent color */
+    --accent: 230 50% 45%;
+    --accent-foreground: 42 40% 98%;
+
+    /* Earthy brown - tertiary */
+    --tertiary: 25 45% 40%;
+    --tertiary-foreground: 42 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 42 40% 98%;
+
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 12 76% 55%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-warm: linear-gradient(135deg, hsl(12 76% 55%) 0%, hsl(38 85% 62%) 100%);
+    --gradient-sunset: linear-gradient(180deg, hsl(12 76% 55%) 0%, hsl(25 45% 40%) 100%);
+    --gradient-earth: linear-gradient(135deg, hsl(25 45% 40%) 0%, hsl(230 50% 45%) 100%);
+
+    /* Shadows and effects */
+    --shadow-warm: 0 10px 40px -10px hsl(12 76% 55% / 0.3);
+    --shadow-elevated: 0 20px 60px -15px hsl(25 35% 20% / 0.25);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 25 35% 12%;
+    --foreground: 42 40% 95%;
+
+    --card: 25 35% 15%;
+    --card-foreground: 42 40% 95%;
+
+    --popover: 25 35% 15%;
+    --popover-foreground: 42 40% 95%;
+
+    --primary: 12 76% 60%;
+    --primary-foreground: 42 40% 98%;
+
+    --secondary: 38 75% 55%;
+    --secondary-foreground: 25 35% 12%;
+
+    --muted: 25 25% 22%;
+    --muted-foreground: 40 15% 65%;
+
+    --accent: 230 50% 55%;
+    --accent-foreground: 42 40% 98%;
+
+    --tertiary: 25 40% 35%;
+    --tertiary-foreground: 42 40% 98%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 42 40% 98%;
+
+    --border: 25 25% 25%;
+    --input: 25 25% 25%;
+    --ring: 12 76% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-in forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.7s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
